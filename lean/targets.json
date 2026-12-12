@@ -31,8 +31,8 @@
         "locator": "Problem 11, printed page 497, in the proceedings of the 1969 Calgary conference, published in 1970. Original wording quoted in full by Pak and Radoičić, author manuscript page 8, Section 4, item 1.",
         "path": "README.md",
         "prior_credit": "László Lovász posed the construction problem. Igor Pak and Radoš Radoičić preserve the wording and explain the conventional positive formulation. Christofides, Hladký and Máthé prove the dense case. Jie Ma and Ziyuan Zhao give a general lower bound on cycle length.",
-        "revision": "24c236ccef23c3685b1f47a7738d73378bbe20b3",
-        "sha256": "e1af90e00e0c8b5dfe4d3d29935f8a7b62db51683e845dccd91f7a40939e2933"
+        "revision": "fb4102250384148495f0ae22e10c7d68f1d6b9fe",
+        "sha256": "18a8d2b34941aab52dbafb417c096f1100688f71a27b967199fd76dc8778f953"
       },
       "state": "preparing",
       "target_digest": "96ef9eee46744284f8a517285e163f467fce42880ae3daebf3b1087500d39e23"
