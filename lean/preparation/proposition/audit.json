@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零阶图因 Connected.nonempty 排除。一阶图有零边路径，二阶连通简单图有单边路径。",
+      "clause": "domain-en",
+      "conclusion": "对每个满足图类条件的实例，下一行要求存在覆盖全部顶点的路径。",
+      "definitions": "SimpleGraph 的邻接关系对称且无自环，同一对顶点由单个邻接命题给定。Connected 合并全体顶点对可达与顶点类型非空。",
+      "dependencies": "固定 Mathlib 的 SimpleGraph、Connected、Reachable、Iso 与有限类型接口。SimpleGraph.Adj 的对称性和无自环条件已查固定源码。",
+      "hypotheses": "Fintype V 给出顶点全集，DecidableEq V 提供顶点比较。每个有限图都可选择这两个实例。连通和顶点传递分别作为蕴含前提。",
+      "nonvacuity": "每个正阶完全图都满足前提。全称量词也覆盖稀疏实例，例如任意阶数至少为三的循环图。",
+      "quantifiers": "任取有限顶点类型及其上的图。顶点数随实例变化，任何有限图均可重标号至相应的 Fin n。",
+      "scope_and_credit": "Pak 与 Radoičić 第 4 节所引原问明确要求有限、连通、无向、顶点传递。即使容许原文 graph 包含自环或重边，取底层简单图也保留可达性、跨不同顶点的路径及原图的顶点传递。简单图版本和原问的反例存在性等价。 https://www.math.ucla.edu/~pak/papers/hamcayley9.pdf#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零阶图因 Connected.nonempty 排除。一阶图有零边路径，二阶连通简单图有单边路径。",
+      "clause": "domain-zh",
+      "conclusion": "对每个满足图类条件的实例，下一行要求存在覆盖全部顶点的路径。",
+      "definitions": "SimpleGraph 的邻接关系对称且无自环，同一对顶点由单个邻接命题给定。Connected 合并全体顶点对可达与顶点类型非空。",
+      "dependencies": "固定 Mathlib 的 SimpleGraph、Connected、Reachable、Iso 与有限类型接口。SimpleGraph.Adj 的对称性和无自环条件已查固定源码。",
+      "hypotheses": "Fintype V 给出顶点全集，DecidableEq V 提供顶点比较。每个有限图都可选择这两个实例。连通和顶点传递分别作为蕴含前提。",
+      "nonvacuity": "每个正阶完全图都满足前提。全称量词也覆盖稀疏实例，例如任意阶数至少为三的循环图。",
+      "quantifiers": "任取有限顶点类型及其上的图。顶点数随实例变化，任何有限图均可重标号至相应的 Fin n。",
+      "scope_and_credit": "Pak 与 Radoičić 第 4 节所引原问明确要求有限、连通、无向、顶点传递。即使容许原文 graph 包含自环或重边，取底层简单图也保留可达性、跨不同顶点的路径及原图的顶点传递。简单图版本和原问的反例存在性等价。 https://www.math.ucla.edu/~pak/papers/hamcayley9.pdf#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 u 等于 v 时恒等自同构作见证。一阶图满足前提。空类型也满足这条全称条件，但连通条件排除了这种图。",
+      "clause": "transitivity-en",
+      "conclusion": "路径存在命题限于自同构群在顶点上作用传递的图。",
+      "definitions": "SimpleGraph.Iso G G 是 G 的邻接关系到自身的 RelIso，在顶点上双射且双向保持邻接。φ u = v 要求把 u 映到 v。",
+      "dependencies": "固定 Mathlib Maps.lean 中的 Iso、Iso.refl 以及 RelIso 到顶点函数的强制转换。",
+      "hypotheses": "顶点传递是连通以外的一条独立前提。u、v 在全图顶点类型中量化。",
+      "nonvacuity": "正阶完全图上任意顶点对都可由置换相送。三点链的中点和端点度数不等，故无自同构相送，这个前提有实际限制。",
+      "quantifiers": "先任取同一顶点类型中的有序对 u、v，再为该对选一个自同构。不同顶点对可以使用不同自同构。",
+      "scope_and_credit": "Lovász 原问对 symmetric 的明写定义是任意两个顶点间有把前者映到后者的自同构。冻结题面中的顶点传递保留了这一定义。 https://www.math.ucla.edu/~pak/papers/hamcayley9.pdf#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 u 等于 v 时恒等自同构作见证。一阶图满足前提。空类型也满足这条全称条件，但连通条件排除了这种图。",
+      "clause": "transitivity-zh",
+      "conclusion": "路径存在命题限于自同构群在顶点上作用传递的图。",
+      "definitions": "SimpleGraph.Iso G G 是 G 的邻接关系到自身的 RelIso，在顶点上双射且双向保持邻接。φ u = v 要求把 u 映到 v。",
+      "dependencies": "固定 Mathlib Maps.lean 中的 Iso、Iso.refl 以及 RelIso 到顶点函数的强制转换。",
+      "hypotheses": "顶点传递是连通以外的一条独立前提。u、v 在全图顶点类型中量化。",
+      "nonvacuity": "正阶完全图上任意顶点对都可由置换相送。三点链的中点和端点度数不等，故无自同构相送，这个前提有实际限制。",
+      "quantifiers": "先任取同一顶点类型中的有序对 u、v，再为该对选一个自同构。不同顶点对可以使用不同自同构。",
+      "scope_and_credit": "Lovász 原问对 symmetric 的明写定义是任意两个顶点间有把前者映到后者的自同构。冻结题面中的顶点传递保留了这一定义。 https://www.math.ucla.edu/~pak/papers/hamcayley9.pdf#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许端点相同，故一阶图的零边游走成立。有边的闭游走在顶点序列中重复端点，计数条件排除这种见证。二阶图的顶点序列长度为二。",
+      "clause": "path-en",
+      "conclusion": "同一游走依次跨相邻顶点，把每个顶点恰好访问一次，符合原文的 spanning simple path。",
+      "definitions": "G.Walk a b 的各步使用 G 的邻接边。Walk.IsHamiltonian 定义为 ∀ a, p.support.count a = 1。IsHamiltonian.isPath 给出无重复路径，IsPath.isHamiltonian_iff 给出覆盖全部顶点的路径满足该谓词的逆向依据。",
+      "dependencies": "固定 Mathlib Hamiltonian.lean 的 Walk.IsHamiltonian、IsHamiltonian.isPath、IsPath.isHamiltonian_iff 与支持列表的计数语义。",
+      "hypotheses": "DecidableEq V 用于对 p.support 计数。结论覆盖整个顶点类型，与题面全图覆盖的要求相同。",
+      "nonvacuity": "Walk.nil 在有两个不同顶点时会漏掉另一个顶点。二阶连通图的单边游走则满足结论。",
+      "quantifiers": "存在两个端点和一条从前者到后者的游走。对该游走的顶点序列，任取 x : V，x 的出现次数必须为一。",
+      "scope_and_credit": "原问的 simple path containing all the vertices 对应精确一次覆盖。Han、Yang、Zhou 的引言也将 Hamilton path 定义为 spanning path。 https://www.math.ucla.edu/~pak/papers/hamcayley9.pdf#page=8 https://arxiv.org/pdf/2612.12640v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许端点相同，故一阶图的零边游走成立。有边的闭游走在顶点序列中重复端点，计数条件排除这种见证。二阶图的顶点序列长度为二。",
+      "clause": "path-zh",
+      "conclusion": "同一游走依次跨相邻顶点，把每个顶点恰好访问一次，符合原文的 spanning simple path。",
+      "definitions": "G.Walk a b 的各步使用 G 的邻接边。Walk.IsHamiltonian 定义为 ∀ a, p.support.count a = 1。IsHamiltonian.isPath 给出无重复路径，IsPath.isHamiltonian_iff 给出覆盖全部顶点的路径满足该谓词的逆向依据。",
+      "dependencies": "固定 Mathlib Hamiltonian.lean 的 Walk.IsHamiltonian、IsHamiltonian.isPath、IsPath.isHamiltonian_iff 与支持列表的计数语义。",
+      "hypotheses": "DecidableEq V 用于对 p.support 计数。结论覆盖整个顶点类型，与题面全图覆盖的要求相同。",
+      "nonvacuity": "Walk.nil 在有两个不同顶点时会漏掉另一个顶点。二阶连通图的单边游走则满足结论。",
+      "quantifiers": "存在两个端点和一条从前者到后者的游走。对该游走的顶点序列，任取 x : V，x 的出现次数必须为一。",
+      "scope_and_credit": "原问的 simple path containing all the vertices 对应精确一次覆盖。Han、Yang、Zhou 的引言也将 Hamilton path 定义为 spanning path。 https://www.math.ucla.edu/~pak/papers/hamcayley9.pdf#page=8 https://arxiv.org/pdf/2612.12640v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原问未设阶数或度数下限。一阶和二阶都纳入全称命题并有路径。空图因连通定义排除。",
+      "clause": "universal-en",
+      "conclusion": "正向证明必须为每个符合前提的图给出哈密顿路径的存在性。",
+      "definitions": "G.Connected 对应任意顶点间可达并且非空，Iso G G 对应自同构，G.Walk 上的 IsHamiltonian 对应覆盖全图的简单路径。",
+      "dependencies": "冻结目标直接展开固定 Formal Conjectures 主声明的两个辅助定义。SimpleGraph.Iso G G 即 G ≃g G。为每个 G 取邻接关系的经典可判定实例，得到上游与冻结命题互推。",
+      "hypotheses": "有限、无向、简单由顶点类型和图类型保证。图的连通和顶点传递是另两条前提。邻接关系可取经典可判定实例。",
+      "nonvacuity": "两顶点加唯一边得到一个真实实例。简单循环图还说明假设允许稀疏图。",
+      "quantifiers": "外层全称遍历有限顶点域及其上的图。自同构依顶点对而定，端点和路径依给定图而定。",
+      "scope_and_credit": "Christofides、Hladký、Máthé 的猜想 1 和 Han、Yang、Zhou 的引言均给出这一正向表述。 https://arxiv.org/pdf/1008.2193v2#page=1 https://arxiv.org/pdf/2612.12640v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原问未设阶数或度数下限。一阶和二阶都纳入全称命题并有路径。空图因连通定义排除。",
+      "clause": "universal-zh",
+      "conclusion": "正向证明必须为每个符合前提的图给出哈密顿路径的存在性。",
+      "definitions": "G.Connected 对应任意顶点间可达并且非空，Iso G G 对应自同构，G.Walk 上的 IsHamiltonian 对应覆盖全图的简单路径。",
+      "dependencies": "冻结目标直接展开固定 Formal Conjectures 主声明的两个辅助定义。SimpleGraph.Iso G G 即 G ≃g G。为每个 G 取邻接关系的经典可判定实例，得到上游与冻结命题互推。",
+      "hypotheses": "有限、无向、简单由顶点类型和图类型保证。图的连通和顶点传递是另两条前提。邻接关系可取经典可判定实例。",
+      "nonvacuity": "两顶点加唯一边得到一个真实实例。简单循环图还说明假设允许稀疏图。",
+      "quantifiers": "外层全称遍历有限顶点域及其上的图。自同构依顶点对而定，端点和路径依给定图而定。",
+      "scope_and_credit": "Christofides、Hladký、Máthé 的猜想 1 和 Han、Yang、Zhou 的引言均给出这一正向表述。 https://arxiv.org/pdf/1008.2193v2#page=1 https://arxiv.org/pdf/2612.12640v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零阶图不满足连通。一阶和二阶图都有路径。无哈密顿循环的例子仍需查是否有哈密顿路径。",
+      "clause": "counterexample-en",
+      "conclusion": "正向证明排除原问所求的全部反例。构造一个符合原范围且可证明无哈密顿路径的图即可回答原问。",
+      "definitions": "“此类图”回指有限、连通、顶点传递的无向简单图。“这种路径”回指恰经过每个顶点一次的路径。",
+      "dependencies": "经典全称否定、蕴含否定及 Walk.IsHamiltonian 定义。原问取自 Pak 与 Radoičić 作者稿第 8 页第 4 节第 1 项。",
+      "hypotheses": "直接反例须满足同一图类条件。若该图不存在任何哈密顿路径，即可证明整个目标的否定。",
+      "nonvacuity": "前提有具体实例。需要在符合前提的某个图中排除每条生成路径，才能给出否证。",
+      "quantifiers": "对所引 Lean 全称蕴含取经典否定，得到存在同一范围内有限的 G，满足连通和顶点传递，并且没有端点及游走满足精确一次覆盖。",
+      "scope_and_credit": "László Lovász 于 1969 年提出构造问题，见 1970 年论文集第 11 题。Pak 与 Radoičić 负责转引和解释通行表述。同一个真假问对应原文的开放问题分类。 https://www.math.ucla.edu/~pak/papers/hamcayley9.pdf#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零阶图不满足连通。一阶和二阶图都有路径。无哈密顿循环的例子仍需查是否有哈密顿路径。",
+      "clause": "counterexample-zh",
+      "conclusion": "正向证明排除原问所求的全部反例。构造一个符合原范围且可证明无哈密顿路径的图即可回答原问。",
+      "definitions": "“此类图”回指有限、连通、顶点传递的无向简单图。“这种路径”回指恰经过每个顶点一次的路径。",
+      "dependencies": "经典全称否定、蕴含否定及 Walk.IsHamiltonian 定义。原问取自 Pak 与 Radoičić 作者稿第 8 页第 4 节第 1 项。",
+      "hypotheses": "直接反例须满足同一图类条件。若该图不存在任何哈密顿路径，即可证明整个目标的否定。",
+      "nonvacuity": "前提有具体实例。需要在符合前提的某个图中排除每条生成路径，才能给出否证。",
+      "quantifiers": "对所引 Lean 全称蕴含取经典否定，得到存在同一范围内有限的 G，满足连通和顶点传递，并且没有端点及游走满足精确一次覆盖。",
+      "scope_and_credit": "László Lovász 于 1969 年提出构造问题，见 1970 年论文集第 11 题。Pak 与 Radoičić 负责转引和解释通行表述。同一个真假问对应原文的开放问题分类。 https://www.math.ucla.edu/~pak/papers/hamcayley9.pdf#page=8",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9ff2d6ad43a2ba601e0f361a9a75e97fdf8f90bb31fd8bf44188bcbe5083dac",
+  "repository": "lean4human/L4H-20261212-210853-F379-LovaszHamiltonianPathConjecture",
+  "reviewer_operation": "site-review-Zq63GUT94Zo6COKteHQ8E4i4LyKhAO9eQ1xNP_rA0_A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pak 与 Radoičić 完整转引了 Lovász 的问题。原句为 “Let us construct a finite, connected undirected graph, which is symmetric and has no simple path containing all the vertices. A graph is symmetric, if for any two vertices x and y, it has an automorphism mapping x onto y.” UCLA 的公开作者稿与所给 PDF 字节一致。会议论文集公开档案可核对书目信息，第 497 页图像未能直接核读。Han、Yang、Zhou 的文献 [15]、Ma、Zhao 的文献 [19] 与 Li、Methuku 的文献 [24] 均给出第 11 题及印刷第 497 页。素数幂预印本的文献 [7] 另载 243–246 页，本审核采用前述各文献一致的原题定位，并仅用素数幂稿核对它自己的定理。 https://www.math.ucla.edu/~pak/papers/hamcayley9.pdf#page=8 https://arxiv.org/pdf/2612.12640v1#page=1 https://arxiv.org/pdf/2610.02053v1#page=1 https://arxiv.org/abs/2609.38135v2\n\n有限、连通、无向、任意顶点对可由自同构相送以及无生成简单路径，均在双语冻稿和命题方向中得到对应。有限重标号保留这些性质，对正向全称命题取经典否定就恢复原问的反例存在性。一阶和二阶图有路径，因此后续文献中排除这些阶数的习惯不影响全称问题的真假。同版管理详情与冻稿的两种题名、题面、假设、来源、作者及定位相符。图论学科标签、开放问题分类以及登记价值对应这一精确子问。\n\n管理详情的 revision 为 3，README 和 Target 链接均固定到 fb4102250384148495f0ae22e10c7d68f1d6b9fe。冻结目标原始字节的 SHA-256 与坐标的 96ef9eee46744284f8a517285e163f467fce42880ae3daebf3b1087500d39e23 一致。README 原始字节的 SHA-256 为 18a8d2b34941aab52dbafb417c096f1100688f71a27b967199fd76dc8778f953。指定 KaTeX 0.19.1 使用 strict=error、throwOnError=true 渲染实际冻稿的 8 处行内公式。en.statement、zh.statement 各含 G，en.assumptions、zh.assumptions 各含 u,v、φ、φ(u)=v。冻稿四个字段与管理 JSON 解码文本一致，同位公式的 MathML 一致，包括自同构符号、函数参数和等号。\n\n管理详情 references[0] 以 origin 归功 Lovász，分别登记提出年份 1969 和论文集年份 1970。原文以问题形式提出，省略 original-conjecture 角色适当。references[1] 是 Pak 与 Radoičić 的全文转引和历史说明。作者稿标 2008-11-09，期刊引文为 Discrete Mathematics 309（2009）5501–5508。其 Cayley 图定理选择生成集，适用范围与本题不同。 https://www.math.ucla.edu/~pak/papers/hamcayley9.pdf#page=8 https://doi.org/10.1016/j.disc.2009.02.018\n\nreferences[2] 的 open-as-of 来自 Han、Yang、Zhou v1 第 1 页所写 “Both conjectures remain open”。asOf 采用 arXiv 的 v1 提交日期 2026-12-03，PDF 页脚另印 2026-12-09。其定理 1 针对顶点传递图同构类的渐近比例，定理 2 针对有向图。例外比例趋零仍容许任意大阶数出现例外，故定理 1 未覆盖本题的逐图全称量词。 https://arxiv.org/abs/2612.12640v1 https://arxiv.org/pdf/2612.12640v1#page=1\n\nreferences[3] 的 Ma、Zhao v1（2026-10-01）第 1 页定理 1.1 和第 3.3 节给出 n≥3 时某常数 c>0 的 cn 循环长度下界。度数 d 足够大时给出 (1−d^(−1/100))n 的下界。两者允许漏点。references[4] 的 Christofides、Hladký、Máthé v2 第 1 页定理 2 和第 8 节给出任意 α>0 对应 n₀，在 n≥n₀ 且度数≥αn 的连通顶点传递图上有哈密顿循环。去掉一条边得到哈密顿路径，适用范围仍受这两个前提约束。管理引文准确区分 arXiv v2 与 2014 年第 109 卷 34–72 页期刊版。两条都是部分进展的普通引文。 https://arxiv.org/pdf/2610.02053v1#page=1 https://arxiv.org/pdf/1008.2193v2#page=1 https://doi.org/10.1016/j.jctb.2014.05.001\n\nreferences[5] 的 Maghsoudi、Marušič、Miraftab v1（2026-11-10）第 2 页定理 1.1 声明对素数 p、整数 k≥1 且 p^k≥3 的连通顶点传递图有哈密顿循环。后段的路径推论也覆盖二阶的 K₂。它只处理素数幂阶的子类，普通引文角色适当。六条保存引文中仅 references[2] 标注 open-as-of，各条均没有涵盖全称目标的书面证明或既有解答。 https://arxiv.org/pdf/2611.13415v1#page=2\n\nLi、Methuku 的近线性下界 2609.38135v2 定理 1.2 允许漏点。Du、Yao 的两份秩 3 预印本 2611.35992v1、2611.41361v1 定理 1.1 附加了秩及自同构群结构条件。Nakanishi 2407.00646v3 的预印本主张限于奇阶，即使接受其主张，任意偶合数阶仍超出范围。固定 Formal Conjectures 主声明以 sorry 占位。上述材料未给出整题的证明或反例，最新查核到的明确学术状态是 Han、Yang、Zhou 的带日期开放记载。 https://arxiv.org/abs/2609.38135v2 https://arxiv.org/abs/2611.35992v1 https://arxiv.org/abs/2611.41361v1 https://arxiv.org/abs/2407.00646v3",
+  "source_digest": "18a8d2b34941aab52dbafb417c096f1100688f71a27b967199fd76dc8778f953",
+  "target_id": "proposition"
+}

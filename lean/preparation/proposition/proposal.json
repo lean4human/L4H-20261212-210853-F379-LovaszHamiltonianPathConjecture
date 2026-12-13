@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "finite connected vertex-transitive simple undirected graph $G$",
+      "id": "domain-en",
+      "lean_fragment": "∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n  G.Connected →\n  (∀ u v : V, ∃ φ : SimpleGraph.Iso G G, φ u = v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "有限、连通、顶点传递的无向简单图 $G$",
+      "id": "domain-zh",
+      "lean_fragment": "∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n  G.Connected →\n  (∀ u v : V, ∃ φ : SimpleGraph.Iso G G, φ u = v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Vertex transitivity means that for every pair of vertices $u,v$ there is a graph automorphism $\\varphi$ with $\\varphi(u)=v$.",
+      "id": "transitivity-en",
+      "lean_fragment": "(∀ u v : V, ∃ φ : SimpleGraph.Iso G G, φ u = v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "顶点传递指任给两个顶点 $u,v$，都有一个图自同构 $\\varphi$ 使得 $\\varphi(u)=v$。",
+      "id": "transitivity-zh",
+      "lean_fragment": "(∀ u v : V, ∃ φ : SimpleGraph.Iso G G, φ u = v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Hamiltonian path visits every vertex exactly once.",
+      "id": "path-en",
+      "lean_fragment": "∃ (a b : V) (p : G.Walk a b), p.IsHamiltonian",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "哈密顿路径恰好经过每个顶点一次。",
+      "id": "path-zh",
+      "lean_fragment": "∃ (a b : V) (p : G.Walk a b), p.IsHamiltonian",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every finite connected vertex-transitive simple undirected graph $G$ have a Hamiltonian path?",
+      "id": "universal-en",
+      "lean_fragment": "∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n  G.Connected →\n  (∀ u v : V, ∃ φ : SimpleGraph.Iso G G, φ u = v) →\n  ∃ (a b : V) (p : G.Walk a b), p.IsHamiltonian",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个有限、连通、顶点传递的无向简单图 $G$ 都有哈密顿路径吗？",
+      "id": "universal-zh",
+      "lean_fragment": "∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n  G.Connected →\n  (∀ u v : V, ∃ φ : SimpleGraph.Iso G G, φ u = v) →\n  ∃ (a b : V) (p : G.Walk a b), p.IsHamiltonian",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lovász originally asked for a graph of this kind with no such path.",
+      "id": "counterexample-en",
+      "lean_fragment": "∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n  G.Connected →\n  (∀ u v : V, ∃ φ : SimpleGraph.Iso G G, φ u = v) →\n  ∃ (a b : V) (p : G.Walk a b), p.IsHamiltonian",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lovász 原问要求构造一个没有这种路径的此类图。",
+      "id": "counterexample-zh",
+      "lean_fragment": "∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n  G.Connected →\n  (∀ u v : V, ∃ φ : SimpleGraph.Iso G G, φ u = v) →\n  ∃ (a b : V) (p : G.Walk a b), p.IsHamiltonian",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fb4102250384148495f0ae22e10c7d68f1d6b9fe",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human proposition expresses the full question with graph automorphisms and exact vertex counts on a walk. A proof would cover every graph in the stated class. A counterexample in that class with no spanning path would answer Lovász’s construction question.",
+      "credit": "László Lovász posed Problem 11 at Calgary in 1969. The proceedings appeared in 1970. Igor Pak and Radoš Radoičić reproduced the question and explained its conventional positive wording. Christofides, Hladký and Máthé treated sufficiently large dense graphs. Jie Ma and Ziyuan Zhao obtained a general lower bound on cycle length.",
+      "motivation": "Vertex transitivity lets graph automorphisms move any vertex to any other. Lovász asked whether finiteness, connectivity and this symmetry guarantee a path visiting every vertex once.",
+      "statement": "Must every finite connected vertex-transitive simple undirected graph $G$ have a Hamiltonian path? Lovász originally asked for a graph of this kind with no such path.",
+      "title": "Lovász’s Hamiltonian Path Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean4Human 用图自同构和游走中的顶点出现次数固定整个问题。证明须覆盖所列图类中的全部实例。一个满足图类条件且没有生成路径的反例即可回答 Lovász 的构造问题。",
+      "credit": "László Lovász 于 1969 年卡尔加里会议提出第 11 题，论文集于 1970 年出版。Igor Pak 和 Radoš Radoičić 转引原问并说明通行的正向表述。Christofides、Hladký 和 Máthé 处理充分大的稠密图。Jie Ma 和 Ziyuan Zhao 给出循环长度的一般下界。",
+      "motivation": "顶点传递允许图自同构把任意顶点移到任意另一个顶点。Lovász 追问，有限性、连通性加上这种对称性，是否足以保证一条恰好经过每个顶点一次的路径。",
+      "statement": "每个有限、连通、顶点传递的无向简单图 $G$ 都有哈密顿路径吗？Lovász 原问要求构造一个没有这种路径的此类图。",
+      "title": "Lovász 哈密顿路径猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-210853-F379-LovaszHamiltonianPathConjecture",
+  "review_scope": {
+    "boundary_cases": "零阶由 Connected 的 Nonempty V 分量排除。一阶取零边游走，二阶连通图取唯一边。端点由存在见证自由选取。",
+    "correspondence": {
+      "conclusion": "每个符合条件的图均存在一条哈密顿路径。一个符合条件且不存在这种路径的图即可否证。",
+      "correspondence": "Lean 以 SimpleGraph V 表示图，用 Fintype V 表示有限域，从连通与自同构传递推出一个带精确覆盖谓词的游走。两种语言逐条对应相同的 Lean 片段。",
+      "definitions": "原问的 symmetric 是顶点传递。邻接关系的对称性表达图为无向。哈密顿路径沿相邻顶点前进且把每个顶点恰访问一次。",
+      "hypotheses": "有限、连通、顶点传递的无向简单图。无阶数、度数、图自同构群类别、端点指定或 Cayley 表示的附加要求。",
+      "reviewer": "site-review-Zq63GUT94Zo6COKteHQ8E4i4LyKhAO9eQ1xNP_rA0_A",
+      "scope": "只审 1105-012 的 LovaszConjecture.lovasz_conjecture。哈密顿循环、Cayley 图、有向图、稠密性或阶数特例、路径和循环的长度下界只在核对书目时涉及。",
+      "source_statement": "1970 年卡尔加里会议论文集印刷第 497 页第 11 题的完整措辞据 Pak 与 Radoičić 的作者稿第 8 页第 4 节第 1 项核对。1969 年是会议年，1970 年是论文集出版年。 https://www.math.ucla.edu/~pak/papers/hamcayley9.pdf#page=8"
+    },
+    "dependencies": "目标直接 import Mathlib。核读入册固定源 9bc65daced6ad17f08f3fada894af359ce75c38b 的 blob b06fd34bc7886ee2153a267e7ce7517c5bc5a31a，并对照该上游固定的 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。对冻结目标做静态核查，未执行 Lean 或 Lake。",
+    "domains": "全称量化覆盖 Type 层级的有限顶点类型及其上的无向简单图。任意有限顶点集都有 Fin n 上的同构副本，相关性质在重标号下保存。DecidableEq V 为有限顶点域提供比较。",
+    "nonvacuity": "每个正阶完全图都满足全部前提。二阶单边图可直接验证两个顶点各出现一次。三阶链说明连通并不自动给出顶点传递。",
+    "preparer": "site-publication-fb4102250384148495f0ae22e10c7d68f1d6b9fe",
+    "reviewer": "site-review-Zq63GUT94Zo6COKteHQ8E4i4LyKhAO9eQ1xNP_rA0_A",
+    "source_sha256": "18a8d2b34941aab52dbafb417c096f1100688f71a27b967199fd76dc8778f953",
+    "target_digest": "96ef9eee46744284f8a517285e163f467fce42880ae3daebf3b1087500d39e23"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "László Lovász"
+    ],
+    "locator": "Problem 11, printed page 497, in the proceedings of the 1969 Calgary conference, published in 1970. Original wording quoted in full by Pak and Radoičić, author manuscript page 8, Section 4, item 1.",
+    "path": "README.md",
+    "prior_credit": "László Lovász posed the construction problem. Igor Pak and Radoš Radoičić preserve the wording and explain the conventional positive formulation. Christofides, Hladký and Máthé prove the dense case. Jie Ma and Ziyuan Zhao give a general lower bound on cycle length.",
+    "revision": "fb4102250384148495f0ae22e10c7d68f1d6b9fe",
+    "sha256": "18a8d2b34941aab52dbafb417c096f1100688f71a27b967199fd76dc8778f953"
+  },
+  "source_digest": "18a8d2b34941aab52dbafb417c096f1100688f71a27b967199fd76dc8778f953",
+  "sources": {
+    "README.md": {
+      "sha256": "18a8d2b34941aab52dbafb417c096f1100688f71a27b967199fd76dc8778f953"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n  G.Connected →\n  (∀ u v : V, ∃ φ : SimpleGraph.Iso G G, φ u = v) →\n  ∃ (a b : V) (p : G.Walk a b), p.IsHamiltonian\n)\n",
+    "state": "preparing",
+    "target_digest": "96ef9eee46744284f8a517285e163f467fce42880ae3daebf3b1087500d39e23"
+  },
+  "target_id": "proposition"
+}
